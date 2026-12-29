@@ -1,0 +1,4 @@
+-- Identifiants fiscaux algériens des clients (entreprises / promoteurs)
+ALTER TABLE clients ADD COLUMN IF NOT EXISTS nif VARCHAR(50) NOT NULL DEFAULT '';
+ALTER TABLE clients ADD COLUMN IF NOT EXISTS nis VARCHAR(50) NOT NULL DEFAULT '';
+ALTER TABLE clients ADD COLUMN IF NOT EXISTS rc VARCHAR(50) NOT NULL DEFAULT '';

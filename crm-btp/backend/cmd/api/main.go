@@ -42,6 +42,7 @@ func main() {
 	// Run migrations if schema is not initialized
 	_ = db.RunMigrations("migrations/000001_init_schema.up.sql")
 	_ = db.RunMigrations("migrations/000002_crm_schema.up.sql")
+	_ = db.RunMigrations("migrations/000003_client_fiscal_ids.up.sql")
 	// 2. Connect to Redis
 	cache, err := database.NewRedisClient(cfg.RedisURL)
 	if err != nil {

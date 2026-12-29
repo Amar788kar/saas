@@ -22,6 +22,9 @@ export interface Client {
   commune?: string;
   notes?: string;
   source?: string;
+  nif?: string;
+  nis?: string;
+  rc?: string;
   status: 'ACTIVE' | 'INACTIVE';
   created_at: string;
   updated_at?: string;

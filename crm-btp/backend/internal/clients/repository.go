@@ -30,6 +30,9 @@ type Client struct {
 	Commune   string       `json:"commune"`
 	Notes     string       `json:"notes"`
 	Source    string       `json:"source"`
+	NIF       string       `json:"nif"`
+	NIS       string       `json:"nis"`
+	RC        string       `json:"rc"`
 	Status    string       `json:"status"`
 	CreatedAt time.Time    `json:"created_at"`
 	UpdatedAt time.Time    `json:"updated_at"`
@@ -58,9 +61,9 @@ func NewPostgresClientRepository(db *sql.DB) ClientRepository {
 func (r *postgresClientRepository) Create(ctx context.Context, client *Client) error {
 	query := `
 		INSERT INTO clients (
-			company_id, type, name, phone, email, address, wilaya, commune, notes, source, status
+			company_id, type, name, phone, email, address, wilaya, commune, notes, source, status, nif, nis, rc
 		) VALUES (
-			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11
+			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14
 		) RETURNING id, created_at, updated_at
 	`
 	err := r.db.QueryRowContext(ctx, query,
@@ -75,6 +78,9 @@ func (r *postgresClientRepository) Create(ctx context.Context, client *Client) e
 		client.Notes,
 		client.Source,
 		client.Status,
+		client.NIF,
+		client.NIS,
+		client.RC,
 	).Scan(&client.ID, &client.CreatedAt, &client.UpdatedAt)
 
 	return err
@@ -82,7 +88,7 @@ func (r *postgresClientRepository) Create(ctx context.Context, client *Client) e
 
 func (r *postgresClientRepository) GetByID(ctx context.Context, companyID, id uuid.UUID) (*Client, error) {
 	query := `
-		SELECT id, company_id, type, name, phone, email, address, wilaya, commune, notes, source, status, created_at, updated_at
+		SELECT id, company_id, type, name, phone, email, address, wilaya, commune, notes, source, status, nif, nis, rc, created_at, updated_at
 		FROM clients
 		WHERE id = $1 AND company_id = $2 AND deleted_at IS NULL
 	`
@@ -101,6 +107,9 @@ func (r *postgresClientRepository) GetByID(ctx context.Context, companyID, id uu
 		&client.Notes,
 		&client.Source,
 		&client.Status,
+		&client.NIF,
+		&client.NIS,
+		&client.RC,
 		&client.CreatedAt,
 		&client.UpdatedAt,
 	)
@@ -117,8 +126,8 @@ func (r *postgresClientRepository) GetByID(ctx context.Context, companyID, id uu
 func (r *postgresClientRepository) Update(ctx context.Context, client *Client) error {
 	query := `
 		UPDATE clients
-		SET type = $1, name = $2, phone = $3, email = $4, address = $5, wilaya = $6, commune = $7, notes = $8, source = $9, status = $10
-		WHERE id = $11 AND company_id = $12 AND deleted_at IS NULL
+		SET type = $1, name = $2, phone = $3, email = $4, address = $5, wilaya = $6, commune = $7, notes = $8, source = $9, status = $10, nif = $11, nis = $12, rc = $13
+		WHERE id = $14 AND company_id = $15 AND deleted_at IS NULL
 		RETURNING updated_at
 	`
 	err := r.db.QueryRowContext(ctx, query,
@@ -132,6 +141,9 @@ func (r *postgresClientRepository) Update(ctx context.Context, client *Client) e
 		client.Notes,
 		client.Source,
 		client.Status,
+		client.NIF,
+		client.NIS,
+		client.RC,
 		client.ID,
 		client.CompanyID,
 	).Scan(&client.UpdatedAt)
@@ -169,7 +181,7 @@ func (r *postgresClientRepository) Delete(ctx context.Context, companyID, id uui
 
 func (r *postgresClientRepository) List(ctx context.Context, companyID uuid.UUID, limit, offset int) ([]*Client, error) {
 	query := `
-		SELECT id, company_id, type, name, phone, email, address, wilaya, commune, notes, source, status, created_at, updated_at
+		SELECT id, company_id, type, name, phone, email, address, wilaya, commune, notes, source, status, nif, nis, rc, created_at, updated_at
 		FROM clients
 		WHERE company_id = $1 AND deleted_at IS NULL
 		ORDER BY created_at DESC
@@ -198,6 +210,9 @@ func (r *postgresClientRepository) List(ctx context.Context, companyID uuid.UUID
 			&client.Notes,
 			&client.Source,
 			&client.Status,
+			&client.NIF,
+			&client.NIS,
+			&client.RC,
 			&client.CreatedAt,
 			&client.UpdatedAt,
 		); err != nil {

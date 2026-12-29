@@ -35,6 +35,9 @@ type CreateClientRequest struct {
 	Commune string `json:"commune" binding:"omitempty,max=100"`
 	Notes   string `json:"notes" binding:"omitempty"`
 	Source  string `json:"source" binding:"omitempty,max=100"`
+	NIF     string `json:"nif" binding:"omitempty,max=50"`
+	NIS     string `json:"nis" binding:"omitempty,max=50"`
+	RC      string `json:"rc" binding:"omitempty,max=50"`
 }
 
 // UpdateClientRequest represents the data to update a client
@@ -48,6 +51,9 @@ type UpdateClientRequest struct {
 	Commune string `json:"commune" binding:"omitempty,max=100"`
 	Notes   string `json:"notes" binding:"omitempty"`
 	Source  string `json:"source" binding:"omitempty,max=100"`
+	NIF     string `json:"nif" binding:"omitempty,max=50"`
+	NIS     string `json:"nis" binding:"omitempty,max=50"`
+	RC      string `json:"rc" binding:"omitempty,max=50"`
 	Status  string `json:"status" binding:"required,oneof=ACTIVE INACTIVE"`
 }
 
@@ -63,6 +69,9 @@ func (s *clientService) CreateClient(ctx context.Context, companyID uuid.UUID, r
 		Commune:   req.Commune,
 		Notes:     req.Notes,
 		Source:    req.Source,
+		NIF:       req.NIF,
+		NIS:       req.NIS,
+		RC:        req.RC,
 		Status:    "ACTIVE",
 	}
 
@@ -92,6 +101,9 @@ func (s *clientService) UpdateClient(ctx context.Context, companyID, id uuid.UUI
 	client.Notes = req.Notes
 	client.Source = req.Source
 	client.Status = req.Status
+	client.NIF = req.NIF
+	client.NIS = req.NIS
+	client.RC = req.RC
 
 	if err := s.repo.Update(ctx, client); err != nil {
 		return nil, err
