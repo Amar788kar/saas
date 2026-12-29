@@ -72,6 +72,14 @@ func IsValidWilaya(wilaya string) bool {
 	if wilaya == "" {
 		return false
 	}
-	_, ok := AlgerianWilayas[strings.TrimSpace(wilaya)]
+	_, ok := AlgerianWilayas[normalizeWilaya(wilaya)]
 	return ok
+}
+
+// wilayaCodePrefix matches an optional leading wilaya code such as "16 - " or "06-".
+var wilayaCodePrefix = regexp.MustCompile(`^\d{1,2}\s*-\s*`)
+
+// normalizeWilaya strips the optional "NN - " code prefix sent by the frontend ("16 - Alger" -> "Alger").
+func normalizeWilaya(wilaya string) string {
+	return wilayaCodePrefix.ReplaceAllString(strings.TrimSpace(wilaya), "")
 }

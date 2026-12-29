@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { TrustedSvgPipe } from '../../shared/pipes/trusted-svg.pipe';
 
 interface StatKpi {
   label: string;
@@ -40,7 +41,7 @@ interface RecentActivity {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, TrustedSvgPipe],
   template: `
     <div class="dashboard-page">
       <!-- WELCOME HERO -->
@@ -77,7 +78,7 @@ interface RecentActivity {
         <div *ngFor="let kpi of kpis" class="kpi-card">
           <div class="kpi-header">
             <span class="kpi-title">{{ kpi.label }}</span>
-            <div class="kpi-icon-box" [innerHTML]="kpi.icon"></div>
+            <div class="kpi-icon-box" [innerHTML]="kpi.icon | trustedSvg" aria-hidden="true"></div>
           </div>
           <div class="kpi-body">
             <span class="kpi-value">{{ kpi.value }}</span>
@@ -319,11 +320,11 @@ interface RecentActivity {
       border-radius: 4px;
 
       &.positive {
-        background-color: #ecfdf5;
+        background-color: var(--success-bg);
         color: #059669;
       }
       &.negative {
-        background-color: #fef2f2;
+        background-color: var(--danger-bg);
         color: #dc2626;
       }
     }
@@ -384,8 +385,8 @@ interface RecentActivity {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: #e2e8f0;
-      color: #475569;
+      background: var(--border-color);
+      color: var(--label-color);
       font-size: 0.7rem;
       font-weight: 700;
       display: flex;
@@ -470,8 +471,8 @@ interface RecentActivity {
     .wilaya-tag {
       font-size: 0.75rem;
       font-weight: 600;
-      color: #334155;
-      background: #f1f5f9;
+      color: var(--label-color);
+      background: var(--surface-muted);
       padding: 3px 8px;
       border-radius: 4px;
     }
@@ -485,7 +486,7 @@ interface RecentActivity {
     .progress-bar {
       flex: 1;
       height: 7px;
-      background: #e2e8f0;
+      background: var(--border-color);
       border-radius: var(--radius-full);
       overflow: hidden;
       min-width: 70px;
@@ -526,7 +527,7 @@ interface RecentActivity {
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: #ffffff;
+      background: var(--bg-surface);
       padding: 6px 10px;
       border-radius: 6px;
       border: 1px solid var(--border-color);
@@ -571,11 +572,11 @@ interface RecentActivity {
       border-radius: var(--radius-md);
 
       &.warning {
-        background-color: #fffbeb;
+        background-color: var(--warning-bg);
         border: 1px solid #fef3c7;
       }
       &.info {
-        background-color: #eff6ff;
+        background-color: var(--secondary-light);
         border: 1px solid #dbeafe;
       }
     }
@@ -583,12 +584,12 @@ interface RecentActivity {
     .alert-title {
       font-weight: 700;
       font-size: 0.8rem;
-      color: #1e293b;
+      color: var(--text-main);
     }
 
     .alert-desc {
       font-size: 0.725rem;
-      color: #475569;
+      color: var(--label-color);
     }
   `],
 })

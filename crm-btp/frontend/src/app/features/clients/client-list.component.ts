@@ -536,7 +536,7 @@ export interface ClientEntry {
     .client-row {
       cursor: pointer;
       &:hover {
-        background: #f8fafc;
+        background: var(--bg-main);
       }
     }
     .btp-table {
@@ -546,7 +546,7 @@ export interface ClientEntry {
       th {
         text-align: left;
         padding: 10px 14px;
-        background: #f8fafc;
+        background: var(--bg-main);
         color: var(--text-muted);
         font-weight: 600;
         border-bottom: 1px solid var(--border-color);
@@ -571,8 +571,8 @@ export interface ClientEntry {
       font-size: 0.7rem;
       padding: 2px 6px;
       border-radius: 4px;
-      background: #f1f5f9;
-      color: #475569;
+      background: var(--surface-muted);
+      color: var(--label-color);
       font-weight: 600;
       &.company { background: #e0e7ff; color: #3730a3; }
     }
@@ -618,7 +618,7 @@ export interface ClientEntry {
     .modal-box {
       width: 100%;
       max-width: 520px;
-      background: #fff;
+      background: var(--bg-surface);
       &.modal-xl {
         max-width: 960px;
         max-height: 90vh;
@@ -637,7 +637,7 @@ export interface ClientEntry {
       width: 54px;
       height: 54px;
       border-radius: 12px;
-      background: #f1f5f9;
+      background: var(--surface-muted);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -715,7 +715,7 @@ export interface ClientEntry {
       margin-top: 14px;
       display: flex;
       justify-content: space-between;
-      background: #f8fafc;
+      background: var(--bg-main);
       padding: 10px;
       border-radius: var(--radius-md);
     }
@@ -769,7 +769,7 @@ export interface ClientEntry {
     .progress-bar {
       flex: 1;
       height: 6px;
-      background: #e2e8f0;
+      background: var(--border-color);
       border-radius: 3px;
       overflow: hidden;
       min-width: 80px;

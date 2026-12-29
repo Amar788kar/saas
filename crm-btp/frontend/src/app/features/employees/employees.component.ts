@@ -334,10 +334,10 @@ export interface BtpEmployee {
     }
     .btp-table {
       width: 100%; border-collapse: collapse; font-size: 0.85rem;
-      th { text-align: left; padding: 10px 12px; background: #f8fafc; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
+      th { text-align: left; padding: 10px 12px; background: var(--bg-main); border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
       td { padding: 12px; border-bottom: 1px solid var(--border-color); }
     }
-    .worker-row { cursor: pointer; &:hover { background: #f8fafc; } }
+    .worker-row { cursor: pointer; &:hover { background: var(--bg-main); } }
     .cell-main { font-weight: 600; }
     .cell-sub { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 3px; }
     .saas-badge {
@@ -356,7 +356,7 @@ export interface BtpEmployee {
       font-size: 0.725rem; font-weight: 700; padding: 3px 8px; border-radius: var(--radius-full);
       &.sur_chantier { background: #dcfce7; color: #15803d; }
       &.disponible { background: #eff6ff; color: #1d4ed8; }
-      &.en_conge { background: #f1f5f9; color: #64748b; }
+      &.en_conge { background: var(--surface-muted); color: #64748b; }
     }
     .action-buttons { display: flex; gap: 6px; }
     .btn-xs { padding: 4px 8px; font-size: 0.725rem; }
@@ -364,12 +364,12 @@ export interface BtpEmployee {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
       display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px;
     }
-    .modal-box { width: 100%; max-width: 560px; background: #fff; padding: 24px; }
+    .modal-box { width: 100%; max-width: 560px; background: var(--bg-surface); padding: 24px; }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
     .modal-sub { font-size: 0.8rem; color: var(--text-muted); }
     .close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
     .worker-overview-box {
-      display: flex; justify-content: space-between; background: #f8fafc; padding: 12px; border-radius: 6px; margin-bottom: 18px; font-size: 0.825rem;
+      display: flex; justify-content: space-between; background: var(--bg-main); padding: 12px; border-radius: 6px; margin-bottom: 18px; font-size: 0.825rem;
     }
     .ov-item { display: flex; flex-direction: column; gap: 2px; }
     .ov-lbl { font-size: 0.7rem; color: var(--text-muted); }

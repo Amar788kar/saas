@@ -190,7 +190,7 @@ interface CompanyOption {
       border-radius: var(--radius-md);
       cursor: pointer;
       transition: all 0.2s ease;
-      background: #ffffff;
+      background: var(--bg-surface);
       &:hover {
         border-color: var(--primary-border);
         background: var(--bg-main);
@@ -245,7 +245,7 @@ interface CompanyOption {
     .role-switcher-box {
       margin-bottom: 24px;
       padding: 14px;
-      background: #f8fafc;
+      background: var(--bg-main);
       border-radius: var(--radius-md);
       border: 1px solid var(--border-color);
     }
@@ -268,7 +268,7 @@ interface CompanyOption {
       padding: 8px 10px;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      background: #ffffff;
+      background: var(--bg-surface);
       cursor: pointer;
       font-size: 0.775rem;
       font-weight: 600;
@@ -296,7 +296,7 @@ interface CompanyOption {
     .modal-box {
       width: 100%;
       max-width: 480px;
-      background: #fff;
+      background: var(--bg-surface);
     }
     .modal-header {
       display: flex;

@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { TrustedSvgPipe } from '../../pipes/trusted-svg.pipe';
 
 interface NavItem {
   label: string;
@@ -20,9 +21,9 @@ interface NavGroup {
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, TrustedSvgPipe],
   template: `
-    <div class="app-layout" [class.dark-mode]="isDarkMode()" [class.rtl-mode]="isRtl()">
+    <div class="app-layout" [class.rtl-mode]="isRtl()">
       <!-- FIXED SIDEBAR -->
       <aside class="sidebar" [class.mobile-open]="mobileMenuOpen()">
         <div class="sidebar-header">
@@ -37,7 +38,7 @@ interface NavGroup {
               <span class="brand-badge">Algérie B2B</span>
             </div>
           </div>
-          <button class="close-mobile-btn" (click)="mobileMenuOpen.set(false)">✕</button>
+          <button class="close-mobile-btn" (click)="mobileMenuOpen.set(false)" aria-label="Fermer le menu">✕</button>
         </div>
 
         <div class="company-quick-card">
@@ -49,7 +50,7 @@ interface NavGroup {
         </div>
 
         <!-- NAVIGATION LINKS -->
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Navigation principale">
           <div *ngFor="let group of navGroups" class="nav-group">
             <div class="nav-group-title">{{ isRtl() ? group.titleAr : group.title }}</div>
             <a
@@ -59,7 +60,7 @@ interface NavGroup {
               (click)="mobileMenuOpen.set(false)"
               class="nav-link"
             >
-              <span class="nav-icon" [innerHTML]="item.icon"></span>
+              <span class="nav-icon" [innerHTML]="item.icon | trustedSvg" aria-hidden="true"></span>
               <span class="nav-text">{{ isRtl() ? item.labelAr : item.label }}</span>
               <span *ngIf="item.badge" class="nav-badge">{{ item.badge }}</span>
             </a>
@@ -74,7 +75,7 @@ interface NavGroup {
               <p class="user-name">{{ currentUser()?.first_name }} {{ currentUser()?.last_name }}</p>
               <p class="user-role">{{ currentUser()?.role_name || currentUser()?.role_code || 'Conducteur' }}</p>
             </div>
-            <button class="logout-btn" (click)="logout()" title="Déconnexion">
+            <button class="logout-btn" (click)="logout()" title="Déconnexion" aria-label="Déconnexion">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
               </svg>
@@ -88,7 +89,7 @@ interface NavGroup {
         <!-- FIXED TOP HEADER -->
         <header class="top-header">
           <div class="header-left">
-            <button class="mobile-toggle-btn" (click)="mobileMenuOpen.set(!mobileMenuOpen())">
+            <button class="mobile-toggle-btn" (click)="mobileMenuOpen.set(!mobileMenuOpen())" aria-label="Ouvrir le menu" [attr.aria-expanded]="mobileMenuOpen()">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -101,7 +102,8 @@ interface NavGroup {
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="text" placeholder="Rechercher chantier, prospect, client, N° devis..." />
+              <input #searchInput type="search" placeholder="Rechercher chantier, prospect, client, N° devis..." aria-label="Recherche globale" />
+              <kbd class="search-kbd">Ctrl K</kbd>
             </div>
           </div>
 
@@ -118,7 +120,7 @@ interface NavGroup {
             </button>
 
             <!-- DARK / LIGHT TOGGLE -->
-            <button class="header-btn" (click)="toggleTheme()" [title]="isDarkMode() ? 'Mode Clair' : 'Mode Sombre'">
+            <button class="header-btn" (click)="toggleTheme()" [title]="isDarkMode() ? 'Mode Clair' : 'Mode Sombre'" [attr.aria-label]="isDarkMode() ? 'Activer le mode clair' : 'Activer le mode sombre'">
               <svg *ngIf="!isDarkMode()" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
               </svg>
@@ -136,7 +138,7 @@ interface NavGroup {
             </button>
 
             <!-- NOTIFICATIONS LINK -->
-            <a routerLink="/notifications" class="header-btn notif-btn" title="Notifications">
+            <a routerLink="/notifications" class="header-btn notif-btn" title="Notifications" aria-label="Notifications">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                 <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
@@ -172,14 +174,6 @@ interface NavGroup {
       min-height: 100vh;
       background-color: var(--bg-main);
       color: var(--text-main);
-
-      &.dark-mode {
-        --bg-main: #0b1120;
-        --bg-surface: #1e293b;
-        --text-main: #f1f5f9;
-        --text-muted: #94a3b8;
-        --border-color: #334155;
-      }
 
       &.rtl-mode {
         direction: rtl;
@@ -480,8 +474,14 @@ interface NavGroup {
       background-color: var(--bg-main);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 6px 14px;
+      padding: 6px 8px 6px 14px;
       width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+      &:focus-within {
+        border-color: var(--primary);
+        box-shadow: var(--ring);
+      }
 
       svg {
         color: var(--text-muted);
@@ -493,10 +493,23 @@ interface NavGroup {
         font-size: 0.875rem;
         color: var(--text-main);
         width: 100%;
-        &:focus {
+        &:focus,
+        &:focus-visible {
           outline: none;
         }
       }
+    }
+
+    .search-kbd {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px 6px;
+      white-space: nowrap;
     }
 
     .header-right {
@@ -647,6 +660,25 @@ interface NavGroup {
         display: none;
       }
     }
+
+    @media (max-width: 640px) {
+      .top-header {
+        padding: 0 12px;
+      }
+
+      .page-content {
+        padding: 16px 12px;
+      }
+
+      .search-kbd,
+      .user-header-name {
+        display: none;
+      }
+
+      .user-badge-header {
+        padding: 2px;
+      }
+    }
   `],
 })
 export class LayoutComponent {
@@ -655,9 +687,45 @@ export class LayoutComponent {
   currentUser = this.authService.currentUser;
   currentCompany = this.authService.currentCompany;
 
+  private static readonly THEME_KEY = 'crm_btp_theme';
+  private static readonly LANG_KEY = 'crm_btp_lang';
+
+  @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
+
   mobileMenuOpen = signal<boolean>(false);
-  isDarkMode = signal<boolean>(false);
-  isRtl = signal<boolean>(false);
+  isDarkMode = signal<boolean>(this.initialDarkMode());
+  isRtl = signal<boolean>(localStorage.getItem(LayoutComponent.LANG_KEY) === 'ar');
+
+  constructor() {
+    // Keep <html> in sync with the preferences and persist them
+    effect(() => {
+      const dark = this.isDarkMode();
+      document.documentElement.classList.toggle('dark', dark);
+      localStorage.setItem(LayoutComponent.THEME_KEY, dark ? 'dark' : 'light');
+    });
+    effect(() => {
+      const rtl = this.isRtl();
+      document.documentElement.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', rtl ? 'ar' : 'fr');
+      localStorage.setItem(LayoutComponent.LANG_KEY, rtl ? 'ar' : 'fr');
+    });
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.searchInput?.nativeElement.focus();
+    } else if (event.key === 'Escape' && this.mobileMenuOpen()) {
+      this.mobileMenuOpen.set(false);
+    }
+  }
+
+  private initialDarkMode(): boolean {
+    const stored = localStorage.getItem(LayoutComponent.THEME_KEY);
+    if (stored) return stored === 'dark';
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  }
 
   navGroups: NavGroup[] = [
     {
@@ -790,8 +858,6 @@ export class LayoutComponent {
 
   toggleLanguage(): void {
     this.isRtl.set(!this.isRtl());
-    document.documentElement.setAttribute('dir', this.isRtl() ? 'rtl' : 'ltr');
-    document.documentElement.setAttribute('lang', this.isRtl() ? 'ar' : 'fr');
   }
 
   logout(): void {

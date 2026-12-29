@@ -50,6 +50,14 @@ func TestWilayaValidation(t *testing.T) {
 	if validator.IsValidWilaya("Paris") {
 		t.Error("expected 'Paris' to NOT be valid Algerian wilaya")
 	}
+	for _, w := range []string{"16 - Alger", "06 - Béjaïa", "31-Oran"} {
+		if !validator.IsValidWilaya(w) {
+			t.Errorf("expected coded wilaya %q to be valid", w)
+		}
+	}
+	if validator.IsValidWilaya("16 - Paris") {
+		t.Error("expected '16 - Paris' to NOT be valid")
+	}
 }
 
 func TestPasswordStrength(t *testing.T) {

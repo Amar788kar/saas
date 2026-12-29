@@ -161,7 +161,7 @@ export interface BtpNotification {
     }
     .f-tab-btn {
       padding: 6px 12px; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border-color);
-      border-radius: var(--radius-full); background: #ffffff; cursor: pointer; white-space: nowrap; color: var(--text-muted);
+      border-radius: var(--radius-full); background: var(--bg-surface); cursor: pointer; white-space: nowrap; color: var(--text-muted);
       transition: all 0.15s ease;
       &.active {
         background: var(--primary); color: #ffffff; border-color: var(--primary);
@@ -174,7 +174,7 @@ export interface BtpNotification {
     .notif-item {
       display: flex; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--border-color);
       transition: background 0.15s ease;
-      &:hover { background: #f8fafc; }
+      &:hover { background: var(--bg-main); }
       &.unread {
         background: #fffaf0;
       }
@@ -185,7 +185,7 @@ export interface BtpNotification {
     }
     .notif-icon-box {
       width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center;
-      justify-content: center; font-size: 1.25rem; flex-shrink: 0; background: #f1f5f9;
+      justify-content: center; font-size: 1.25rem; flex-shrink: 0; background: var(--surface-muted);
       &.cat-prospect { background: #e0f2fe; }
       &.cat-devis { background: #fef3c7; }
       &.cat-accepte { background: #dcfce7; }
@@ -213,7 +213,7 @@ export interface BtpNotification {
     }
     .notif-title { font-size: 0.95rem; font-weight: 700; margin: 0; }
     .notif-time { font-size: 0.75rem; color: var(--text-muted); }
-    .notif-desc { font-size: 0.85rem; color: #475569; margin-bottom: 10px; line-height: 1.4; }
+    .notif-desc { font-size: 0.85rem; color: var(--label-color); margin-bottom: 10px; line-height: 1.4; }
     .notif-footer-actions { display: flex; align-items: center; gap: 12px; }
     .btn-xs { padding: 4px 10px; font-size: 0.75rem; font-weight: 600; }
     .btn-mark-read {

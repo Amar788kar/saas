@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, isDevMode, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -53,7 +53,10 @@ import { AuthService } from '../../../core/services/auth.service';
           <div class="form-row">
             <div class="form-group flex-1">
               <label>Numéro de Téléphone *</label>
-              <input type="text" formControlName="phone" placeholder="0550 00 00 00" />
+              <input type="tel" formControlName="phone" placeholder="0550 00 00 00" autocomplete="tel" />
+              <span *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid" class="field-error">
+                Numéro algérien invalide (ex : 0550 12 34 56).
+              </span>
             </div>
             <div class="form-group flex-1">
               <label>Secteur / Corps d'état</label>
@@ -85,12 +88,18 @@ import { AuthService } from '../../../core/services/auth.service';
 
           <div class="form-group">
             <label>Email professionnel *</label>
-            <input type="email" formControlName="email" placeholder="contact@atlas-batiment.dz" />
+            <input type="email" formControlName="email" placeholder="contact&#64;atlas-batiment.dz" autocomplete="email" />
+            <span *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="field-error">
+              Veuillez saisir une adresse email valide.
+            </span>
           </div>
 
           <div class="form-group">
-            <label>Mot de passe (8 car. min) *</label>
-            <input type="password" formControlName="password" placeholder="••••••••" />
+            <label>Mot de passe *</label>
+            <input type="password" formControlName="password" placeholder="••••••••" autocomplete="new-password" />
+            <span class="field-hint" [class.field-error]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+              8 caractères minimum, avec une majuscule, une minuscule et un chiffre.
+            </span>
           </div>
 
           <button type="submit" class="btn btn-primary submit-btn" [disabled]="loading()">
@@ -116,7 +125,7 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .auth-card {
-      background: #ffffff;
+      background: var(--bg-surface);
       border-radius: var(--radius-lg);
       padding: 36px;
       width: 100%;
@@ -198,15 +207,19 @@ export class RegisterComponent {
   loading = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
 
+  private readonly devMode = isDevMode();
+
   registerForm: FormGroup = this.fb.group({
-    company_name: ['Atlas Travaux BTP', [Validators.required]],
+    company_name: ['', [Validators.required]],
     wilaya: ['16 - Alger', [Validators.required]],
-    phone: ['0555 12 34 56', [Validators.required]],
+    // Same rule as backend IsValidAlgerianPhone (spaces, dots and dashes allowed)
+    phone: ['', [Validators.required, Validators.pattern(/^(?:\+213|00213|0)[\s.-]*(?:[567](?:[\s.-]*\d){8}|[234](?:[\s.-]*\d){7})$/)]],
     trade_specialty: ['TOUS_CORPS_ETAT'],
-    first_name: ['Amine', [Validators.required]],
-    last_name: ['Boumedienne', [Validators.required]],
-    email: ['contact@atlas-travaux.dz', [Validators.required, Validators.email]],
-    password: ['admin123', [Validators.required, Validators.minLength(6)]],
+    first_name: ['', [Validators.required]],
+    last_name: ['', [Validators.required]],
+    email: ['', [Validators.required, Validators.email]],
+    // Same rule as backend IsStrongPassword
+    password: ['', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/)]],
   });
 
   onSubmit(): void {
@@ -237,8 +250,17 @@ export class RegisterComponent {
         this.loading.set(false);
         this.router.navigate(['/dashboard']);
       },
-      error: () => {
-        // Fallback for seamless demo testing if backend is in local mockup mode
+      error: (err) => {
+        this.loading.set(false);
+        // Dev-only offline fallback: backend unreachable (never on validation/conflict errors)
+        if (!(this.devMode && (err.status === 0 || err.status === 502 || err.status === 503 || err.status === 504))) {
+          this.errorMessage.set(
+            err.status === 0 || err.status >= 500
+              ? 'Serveur injoignable. Veuillez réessayer dans quelques instants.'
+              : err.error?.message || "Impossible de créer le compte. Vérifiez les informations saisies."
+          );
+          return;
+        }
         const now = new Date().toISOString();
         const mockUser = {
           id: 'new-user-1',

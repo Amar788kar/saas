@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, isDevMode, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -48,35 +48,41 @@ import { AuthService } from '../../../core/services/auth.service';
           <div class="form-group">
             <div class="label-row">
               <label for="password">Mot de passe</label>
-              <a href="javascript:void(0)" class="forgot-link">Oublié ?</a>
+              <a routerLink="/auth/forgot-password" class="forgot-link">Mot de passe oublié ?</a>
             </div>
-            <input
-              id="password"
-              type="password"
-              formControlName="password"
-              placeholder="••••••••"
-              autocomplete="current-password"
-            />
+            <div class="password-field">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+              />
+              <button type="button" class="toggle-pwd" (click)="showPassword.set(!showPassword())"
+                [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+                {{ showPassword() ? 'Masquer' : 'Afficher' }}
+              </button>
+            </div>
             <span *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="field-error">
               Le mot de passe est obligatoire.
             </span>
           </div>
 
           <button type="submit" class="btn btn-primary submit-btn" [disabled]="loading()">
-            <span *ngIf="!loading()">Se connecter à mon espace</span>
-            <span *ngIf="loading()">Connexion en cours...</span>
+            <span *ngIf="loading()" class="spinner" aria-hidden="true"></span>
+            <span>{{ loading() ? 'Connexion en cours...' : 'Se connecter à mon espace' }}</span>
           </button>
         </form>
 
-        <!-- DEMO SHORTCUTS FOR EASY TESTING -->
-        <div class="demo-box">
+        <!-- DEMO SHORTCUTS (dev only) -->
+        <div *ngIf="devMode" class="demo-box">
           <p class="demo-title">Accès Démo Rapide :</p>
           <div class="demo-buttons">
-            <button type="button" class="btn btn-outline demo-btn" (click)="fillDemo('gerant@btp-algerie.dz', 'admin123')">
-              👔 Gérant (Admin)
+            <button type="button" class="btn btn-outline demo-btn" (click)="fillDemo('gerant@btp-algerie.dz', 'Admin2026')">
+              Gérant (Admin)
             </button>
-            <button type="button" class="btn btn-outline demo-btn" (click)="fillDemo('conducteur@btp-algerie.dz', 'manager123')">
-              👷 Conducteur Travaux
+            <button type="button" class="btn btn-outline demo-btn" (click)="fillDemo('conducteur@btp-algerie.dz', 'Manager2026')">
+              Conducteur Travaux
             </button>
           </div>
         </div>
@@ -98,7 +104,7 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .auth-card {
-      background: #ffffff;
+      background: var(--bg-surface);
       border-radius: var(--radius-lg);
       padding: 40px;
       width: 100%;
@@ -128,7 +134,7 @@ import { AuthService } from '../../../core/services/auth.service';
     h1 {
       font-size: 1.45rem;
       margin-bottom: 6px;
-      color: #0f172a;
+      color: var(--text-main);
     }
 
     .auth-subtitle {
@@ -148,6 +154,36 @@ import { AuthService } from '../../../core/services/auth.service';
       color: var(--secondary);
     }
 
+    .password-field {
+      position: relative;
+      display: flex;
+
+      input {
+        flex: 1;
+        padding-right: 84px;
+      }
+    }
+
+    .toggle-pwd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+
+      &:hover {
+        color: var(--text-main);
+        background: var(--surface-muted);
+      }
+    }
+
     .submit-btn {
       width: 100%;
       padding: 12px;
@@ -158,7 +194,7 @@ import { AuthService } from '../../../core/services/auth.service';
     .demo-box {
       margin-top: 24px;
       padding: 14px;
-      background-color: #f8fafc;
+      background-color: var(--bg-main);
       border-radius: var(--radius-md);
       border: 1px dashed var(--border-color);
     }
@@ -201,12 +237,15 @@ export class LoginComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
 
+  readonly devMode = isDevMode();
+
   loading = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
+  showPassword = signal<boolean>(false);
 
   loginForm: FormGroup = this.fb.group({
-    email: ['contact@batiment-dz.com', [Validators.required, Validators.email]],
-    password: ['admin123', [Validators.required]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required]],
   });
 
   fillDemo(email: string, pass: string): void {
@@ -229,8 +268,8 @@ export class LoginComponent {
       },
       error: (err) => {
         this.loading.set(false);
-        // Fallback for development if backend is not yet populated with seed user
-        if (err.status === 0 || err.status === 401 || err.status === 404) {
+        // Dev-only offline fallback: backend unreachable (never on wrong credentials)
+        if (this.devMode && (err.status === 0 || err.status === 502 || err.status === 503 || err.status === 504)) {
           // Store mock session so the user can immediately experience the SaaS UI
           const now = new Date().toISOString();
           const mockUser = {
@@ -264,6 +303,14 @@ export class LoginComponent {
           this.authService.updateCurrentCompany(mockCompany);
           localStorage.setItem('crm_btp_access_token', 'mock_jwt_token');
           this.router.navigate(['/dashboard']);
+          return;
+        }
+        if (err.status === 0 || err.status >= 500) {
+          this.errorMessage.set('Serveur injoignable. Veuillez réessayer dans quelques instants.');
+          return;
+        }
+        if (err.status === 429) {
+          this.errorMessage.set('Trop de tentatives. Patientez une minute avant de réessayer.');
           return;
         }
         this.errorMessage.set(err.error?.message || 'Identifiants invalides. Veuillez réessayer.');

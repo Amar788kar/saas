@@ -241,8 +241,8 @@ interface TechnicalVisit {
     .conductor-badge {
       font-size: 0.8rem;
       font-weight: 600;
-      color: #334155;
-      background: #f1f5f9;
+      color: var(--label-color);
+      background: var(--surface-muted);
       padding: 3px 8px;
       border-radius: 4px;
     }

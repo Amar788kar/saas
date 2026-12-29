@@ -499,7 +499,7 @@ export interface ProjectItem {
     .p-card-top { display: flex; justify-content: space-between; align-items: center; }
     .code-and-wilaya { display: flex; align-items: center; gap: 8px; }
     .project-code { font-weight: 700; font-size: 0.85rem; color: var(--primary); }
-    .wilaya-tag { font-size: 0.75rem; background: #f1f5f9; padding: 3px 8px; border-radius: var(--radius-sm); }
+    .wilaya-tag { font-size: 0.75rem; background: var(--surface-muted); padding: 3px 8px; border-radius: var(--radius-sm); }
     .phase-pill {
       font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: var(--radius-full);
       &.phase-installation { background: #e0f2fe; color: #0369a1; }
@@ -507,17 +507,17 @@ export interface ProjectItem {
       &.phase-second_oeuvre { background: #ede9fe; color: #6d28d9; }
       &.phase-finitions { background: #fef3c7; color: #b45309; }
       &.phase-reception { background: #dcfce7; color: #15803d; }
-      &.phase-apres_vente { background: #f1f5f9; color: #475569; }
+      &.phase-apres_vente { background: var(--surface-muted); color: var(--label-color); }
     }
     .p-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
     .p-client, .p-location { font-size: 0.825rem; color: var(--text-muted); }
     .conductor-box {
       display: flex; justify-content: space-between; font-size: 0.8rem;
-      background: #f8fafc; padding: 8px 12px; border-radius: var(--radius-md);
+      background: var(--bg-main); padding: 8px 12px; border-radius: var(--radius-md);
     }
     .progress-section { display: flex; flex-direction: column; gap: 6px; }
     .progress-labels { display: flex; justify-content: space-between; font-size: 0.775rem; color: var(--text-muted); }
-    .progress-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+    .progress-bar { height: 8px; background: var(--border-color); border-radius: 4px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--primary); border-radius: 4px; }
     .financial-strip {
       display: flex; justify-content: space-between; padding-top: 10px;
@@ -533,7 +533,7 @@ export interface ProjectItem {
       display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px;
     }
     .modal-box {
-      width: 100%; max-width: 540px; background: #fff;
+      width: 100%; max-width: 540px; background: var(--bg-surface);
       &.project-modal { max-width: 1020px; max-height: 90vh; overflow-y: auto; padding: 28px; }
     }
     .p-modal-header {
@@ -545,7 +545,7 @@ export interface ProjectItem {
     .p-modal-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
     .close-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; }
     .timeline-strip-box {
-      background: #f8fafc; border: 1px solid var(--border-color);
+      background: var(--bg-main); border: 1px solid var(--border-color);
       border-radius: var(--radius-md); padding: 16px; margin-bottom: 20px;
       h4 { font-size: 0.85rem; margin-bottom: 12px; }
     }
@@ -555,8 +555,8 @@ export interface ProjectItem {
       &.done .node-circle { background: var(--success); color: #fff; }
     }
     .node-circle {
-      width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0;
-      color: #475569; display: flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--border-color);
+      color: var(--label-color); display: flex; align-items: center; justify-content: center;
       font-size: 0.75rem; font-weight: 700;
     }
     .node-info { display: flex; flex-direction: column; }
@@ -589,7 +589,7 @@ export interface ProjectItem {
     }
     .btp-table {
       width: 100%; border-collapse: collapse; font-size: 0.85rem;
-      th { text-align: left; padding: 10px 12px; background: #f8fafc; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
+      th { text-align: left; padding: 10px 12px; background: var(--bg-main); border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
       td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); }
     }
     .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
@@ -602,13 +602,13 @@ export interface ProjectItem {
     .photo-filters { display: flex; gap: 10px; margin-bottom: 16px; }
     .p-filter-btn {
       padding: 6px 12px; font-size: 0.775rem; font-weight: 600; border: 1px solid var(--border-color);
-      border-radius: var(--radius-md); background: #fff; cursor: pointer;
+      border-radius: var(--radius-md); background: var(--bg-surface); cursor: pointer;
       &.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     }
     .photos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .photo-card {
       padding: 0; overflow: hidden;
-      .photo-thumb { height: 130px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+      .photo-thumb { height: 130px; background: var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
       .photo-footer { padding: 10px 12px; }
       .ph-badge {
         font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;

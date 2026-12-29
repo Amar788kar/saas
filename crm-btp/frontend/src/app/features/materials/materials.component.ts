@@ -234,8 +234,8 @@ interface MaterialStock {
 
     .category-badge {
       font-size: 0.75rem;
-      background: #f1f5f9;
-      color: #334155;
+      background: var(--surface-muted);
+      color: var(--label-color);
       padding: 3px 8px;
       border-radius: 4px;
     }

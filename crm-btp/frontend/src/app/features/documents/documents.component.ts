@@ -112,8 +112,8 @@ interface BtpDocument {
     .category-badge {
       font-size: 0.7rem;
       font-weight: 600;
-      background: #f1f5f9;
-      color: #334155;
+      background: var(--surface-muted);
+      color: var(--label-color);
       padding: 2px 6px;
       border-radius: 4px;
     }

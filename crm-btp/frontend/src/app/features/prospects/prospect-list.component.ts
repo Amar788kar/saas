@@ -566,7 +566,7 @@ export interface LeadItem {
       font-weight: 700;
     }
     .col-badge {
-      background: #e2e8f0;
+      background: var(--border-color);
       font-size: 0.7rem;
       padding: 1px 6px;
       border-radius: var(--radius-full);
@@ -618,7 +618,7 @@ export interface LeadItem {
     }
     .lead-client {
       font-size: 0.75rem;
-      color: #334155;
+      color: var(--label-color);
       margin-bottom: 6px;
     }
     .quick-contacts {
@@ -632,7 +632,7 @@ export interface LeadItem {
       border-radius: 4px;
       text-decoration: none;
       font-weight: 600;
-      &.phone { background: #f1f5f9; color: #334155; }
+      &.phone { background: var(--surface-muted); color: var(--label-color); }
       &.wa { background: #dcfce7; color: #15803d; }
     }
     .lead-card-footer {
@@ -685,7 +685,7 @@ export interface LeadItem {
       th {
         text-align: left;
         padding: 10px 14px;
-        background: #f8fafc;
+        background: var(--bg-main);
         color: var(--text-muted);
         font-weight: 600;
         border-bottom: 1px solid var(--border-color);
@@ -698,7 +698,7 @@ export interface LeadItem {
     .clickable-row {
       cursor: pointer;
       &:hover {
-        background: #f8fafc;
+        background: var(--bg-main);
       }
     }
     .cell-main {
@@ -762,7 +762,7 @@ export interface LeadItem {
     .modal-box {
       width: 100%;
       max-width: 540px;
-      background: #fff;
+      background: var(--bg-surface);
       &.modal-lg { max-width: 860px; max-height: 90vh; overflow-y: auto; }
     }
     .modal-header {
@@ -786,7 +786,7 @@ export interface LeadItem {
     .stage-progressor {
       margin-bottom: 20px;
       padding: 12px;
-      background: #f8fafc;
+      background: var(--bg-main);
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
@@ -807,7 +807,7 @@ export interface LeadItem {
       padding: 4px 8px;
       border: 1px solid var(--border-color);
       border-radius: 4px;
-      background: #fff;
+      background: var(--bg-surface);
       cursor: pointer;
       font-weight: 600;
       &.active {
@@ -856,7 +856,7 @@ export interface LeadItem {
     .add-interaction-box {
       margin-bottom: 12px;
       padding: 8px;
-      background: #f8fafc;
+      background: var(--bg-main);
       border-radius: var(--radius-md);
     }
     .interactions-timeline {
@@ -871,13 +871,13 @@ export interface LeadItem {
       gap: 10px;
       padding: 8px;
       border-radius: 6px;
-      background: #f8fafc;
+      background: var(--bg-main);
     }
     .inter-icon {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #fff;
+      background: var(--bg-surface);
       border: 1px solid var(--border-color);
       display: flex;
       align-items: center;

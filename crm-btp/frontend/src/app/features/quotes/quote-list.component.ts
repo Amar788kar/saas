@@ -189,7 +189,7 @@ export interface QuoteData {
                     NIF: 001616098765432 • NIS: 160012345 • RC: 16/00-0987654B • Art. Imposition: 16010045678
                   </p>
                   <p class="company-coords">
-                    📍 Cité 1200 Logements, Chéraga, Alger • 📞 0550 12 34 56 • ✉️ contact@btp-algerie.dz
+                    📍 Cité 1200 Logements, Chéraga, Alger • 📞 0550 12 34 56 • ✉️ contact&#64;btp-algerie.dz
                   </p>
                 </div>
               </div>
@@ -534,7 +534,7 @@ export interface QuoteData {
       th {
         text-align: left;
         padding: 10px 14px;
-        background: #f8fafc;
+        background: var(--bg-main);
         color: var(--text-muted);
         font-weight: 600;
         border-bottom: 1px solid var(--border-color);
@@ -549,7 +549,7 @@ export interface QuoteData {
     .cell-amount { font-weight: 700; }
     .wilaya-tag {
       font-size: 0.75rem;
-      background: #f1f5f9;
+      background: var(--surface-muted);
       padding: 2px 6px;
       border-radius: var(--radius-sm);
     }
@@ -558,7 +558,7 @@ export interface QuoteData {
       font-weight: 700;
       padding: 3px 8px;
       border-radius: var(--radius-full);
-      &.st-brouillon { background: #f1f5f9; color: #475569; }
+      &.st-brouillon { background: var(--surface-muted); color: var(--label-color); }
       &.st-envoye { background: #e0f2fe; color: #0369a1; }
       &.st-negociation { background: #fef3c7; color: #b45309; }
       &.st-accepte { background: #dcfce7; color: #15803d; }
@@ -595,7 +595,7 @@ export interface QuoteData {
       max-width: 900px;
       max-height: 95vh;
       overflow-y: auto;
-      background: #e2e8f0;
+      background: var(--border-color);
       padding: 0;
     }
     .pdf-modal-header {
@@ -614,14 +614,14 @@ export interface QuoteData {
     .pdf-tag { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
     .pdf-btns { display: flex; align-items: center; gap: 10px; }
     .a4-sheet {
-      background: #ffffff;
+      background: var(--bg-surface);
       width: 100%;
       max-width: 800px;
       margin: 20px auto;
       padding: 40px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.15);
       font-family: 'Inter', sans-serif;
-      color: #1e293b;
+      color: var(--text-main);
     }
     .sheet-header {
       display: flex;
@@ -648,14 +648,14 @@ export interface QuoteData {
     }
     .company-name-sheet { font-size: 1.15rem; font-weight: 900; margin: 0; }
     .company-legal { font-size: 0.775rem; color: #64748b; font-weight: 600; }
-    .company-tax-ids { font-size: 0.725rem; color: #475569; margin-top: 4px; }
+    .company-tax-ids { font-size: 0.725rem; color: var(--label-color); margin-top: 4px; }
     .company-coords { font-size: 0.725rem; color: #64748b; }
     .quote-header-box { text-align: right; }
     .quote-sheet-title { font-size: 1.2rem; font-weight: 900; color: var(--primary); }
     .quote-number-sheet { font-size: 1.1rem; font-weight: 800; }
-    .quote-date-sheet, .quote-validity-sheet { font-size: 0.75rem; color: #475569; margin-top: 2px; }
+    .quote-date-sheet, .quote-validity-sheet { font-size: 0.75rem; color: var(--label-color); margin-top: 2px; }
     .client-sheet-box {
-      background: #f8fafc;
+      background: var(--bg-main);
       border: 1px solid #e2e8f0;
       border-radius: 6px;
       padding: 16px;
@@ -690,7 +690,7 @@ export interface QuoteData {
       margin-bottom: 30px;
     }
     .payment-terms-box {
-      background: #f8fafc;
+      background: var(--bg-main);
       border: 1px solid #e2e8f0;
       padding: 14px;
       border-radius: 6px;
@@ -702,7 +702,7 @@ export interface QuoteData {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: #f8fafc;
+      background: var(--bg-main);
       border: 1px solid #e2e8f0;
       padding: 14px;
       border-radius: 6px;
@@ -757,7 +757,7 @@ export interface QuoteData {
       margin-bottom: 20px;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 12px;
-      .close-btn { color: #334155; }
+      .close-btn { color: var(--label-color); }
     }
     .items-section { margin: 20px 0; }
     .section-sub-header {
@@ -804,7 +804,7 @@ export interface QuoteData {
       display: flex;
       align-items: center;
       gap: 10px;
-      label { font-size: 0.8rem; font-weight: 600; color: #334155; }
+      label { font-size: 0.8rem; font-weight: 600; color: var(--label-color); }
       input, select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.85rem; }
     }
     .calculation-summary {
@@ -812,7 +812,7 @@ export interface QuoteData {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: #f8fafc;
+      background: var(--bg-main);
       padding: 14px;
       border-radius: 6px;
       font-size: 0.85rem;

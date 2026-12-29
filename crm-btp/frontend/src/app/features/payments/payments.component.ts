@@ -301,7 +301,7 @@ export interface BtpPayment {
     }
     .btp-table {
       width: 100%; border-collapse: collapse; font-size: 0.85rem;
-      th { text-align: left; padding: 10px 12px; background: #f8fafc; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
+      th { text-align: left; padding: 10px 12px; background: var(--bg-main); border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
       td { padding: 12px; border-bottom: 1px solid var(--border-color); }
     }
     .cell-main { font-weight: 600; }
@@ -326,7 +326,7 @@ export interface BtpPayment {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
       display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px;
     }
-    .modal-box { width: 100%; max-width: 540px; background: #fff; padding: 24px; }
+    .modal-box { width: 100%; max-width: 540px; background: var(--bg-surface); padding: 24px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
     .close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 12px; }

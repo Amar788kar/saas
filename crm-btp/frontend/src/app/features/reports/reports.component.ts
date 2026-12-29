@@ -235,7 +235,7 @@ import { CommonModule } from '@angular/common';
 
     .w-progress {
       height: 8px;
-      background: #e2e8f0;
+      background: var(--border-color);
       border-radius: var(--radius-full);
       overflow: hidden;
     }

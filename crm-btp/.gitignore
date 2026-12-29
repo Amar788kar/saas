@@ -1,5 +1,6 @@
 # Binaries and compiled output
 /backend/crm-api
+/backend/api
 /backend/bin
 /backend/dist
 *.exe

@@ -18,7 +18,7 @@ import { Router, RouterLink } from '@angular/router';
           </div>
           <h1>Vérification de sécurité</h1>
           <p class="auth-subtitle">
-            Un code à 6 chiffres a été envoyé par SMS/Email au <strong>0550 •• •• 56</strong> ou <strong>contact@...dz</strong>.
+            Un code à 6 chiffres a été envoyé par SMS/Email au <strong>0550 •• •• 56</strong> ou <strong>contact&#64;...dz</strong>.
           </p>
         </div>
 

@@ -95,7 +95,11 @@ func main() {
 		MaxAge:           12 * time.Hour,
 	}
 	if os.Getenv("APP_ENV") != "production" {
+		// gin-contrib/cors panics if AllowAllOrigins is combined with AllowOrigins,
+		// and browsers reject "*" with credentials. Auth uses Bearer headers, not cookies.
 		corsConfig.AllowAllOrigins = true
+		corsConfig.AllowOrigins = nil
+		corsConfig.AllowCredentials = false
 	}
 	router.Use(cors.New(corsConfig))
 

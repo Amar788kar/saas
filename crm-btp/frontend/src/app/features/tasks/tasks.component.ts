@@ -328,7 +328,7 @@ export interface BtpTask {
       display: flex; justify-content: space-between; align-items: center;
     }
     .col-title { font-size: 0.85rem; font-weight: 700; }
-    .col-count { background: #e2e8f0; font-size: 0.725rem; font-weight: 700; padding: 1px 6px; border-radius: var(--radius-full); }
+    .col-count { background: var(--border-color); font-size: 0.725rem; font-weight: 700; padding: 1px 6px; border-radius: var(--radius-full); }
     .col-cards { padding: 12px; display: flex; flex-direction: column; gap: 12px; flex: 1; overflow-y: auto; }
     .task-card {
       padding: 14px; display: flex; flex-direction: column; gap: 8px;
@@ -339,29 +339,29 @@ export interface BtpTask {
       &.priority-urgent { background: #fee2e2; color: #991b1b; }
       &.priority-eleve { background: #ffedd5; color: #c2410c; }
       &.priority-normal { background: #e0f2fe; color: #0369a1; }
-      &.priority-faible { background: #f1f5f9; color: #64748b; }
+      &.priority-faible { background: var(--surface-muted); color: #64748b; }
     }
     .trade-tag { font-size: 0.7rem; color: #2563eb; background: #eff6ff; padding: 2px 6px; border-radius: 4px; }
     .task-title { font-size: 0.875rem; font-weight: 700; margin: 0; }
     .task-proj { font-size: 0.75rem; color: var(--text-muted); }
     .checklist-summary {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; font-size: 0.75rem;
+      background: var(--bg-main); border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; font-size: 0.75rem;
     }
-    .chk-label { font-weight: 700; color: #475569; display: block; margin-bottom: 4px; }
+    .chk-label { font-weight: 700; color: var(--label-color); display: block; margin-bottom: 4px; }
     .subtasks-list { display: flex; flex-direction: column; gap: 4px; }
     .subtask-checkbox {
       display: flex; align-items: center; gap: 6px; cursor: pointer;
       .struck { text-decoration: line-through; color: var(--text-muted); }
     }
     .task-progress-box { display: flex; align-items: center; gap: 8px; }
-    .progress-bar { flex: 1; height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+    .progress-bar { flex: 1; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--primary); }
     .progress-text { font-size: 0.725rem; font-weight: 700; }
     .task-card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-color); padding-top: 8px; font-size: 0.75rem; }
-    .worker-pill { font-weight: 600; color: #334155; }
+    .worker-pill { font-weight: 600; color: var(--label-color); }
     .due-date { color: var(--text-muted); font-weight: 600; &.urgent-date { color: #b91c1c; } }
     .btn-advance {
-      width: 100%; padding: 4px; font-size: 0.725rem; font-weight: 600; background: #f8fafc;
+      width: 100%; padding: 4px; font-size: 0.725rem; font-weight: 600; background: var(--bg-main);
       border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer;
       &:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
     }
@@ -369,11 +369,11 @@ export interface BtpTask {
     .calendar-card { padding: 20px; }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; h3 { font-size: 1rem; margin: 0; } }
     .cal-nav { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; }
-    .cal-nav-btn { background: #f1f5f9; border: 1px solid var(--border-color); border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+    .cal-nav-btn { background: var(--surface-muted); border: 1px solid var(--border-color); border-radius: 4px; padding: 2px 8px; cursor: pointer; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .cal-day-name { text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); padding: 6px; }
     .cal-cell {
-      min-height: 90px; border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; background: #ffffff;
+      min-height: 90px; border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; background: var(--bg-surface);
       &.today { background: #fff7ed; border-color: var(--primary-border); }
     }
     .day-number { font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
@@ -383,14 +383,14 @@ export interface BtpTask {
     }
     .btp-table {
       width: 100%; border-collapse: collapse; font-size: 0.85rem;
-      th { text-align: left; padding: 10px 12px; background: #f8fafc; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
+      th { text-align: left; padding: 10px 12px; background: var(--bg-main); border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
       td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); }
     }
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
       display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px;
     }
-    .modal-box { width: 100%; max-width: 520px; background: #fff; padding: 24px; }
+    .modal-box { width: 100%; max-width: 520px; background: var(--bg-surface); padding: 24px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
     .close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
     .chk-input-row { display: flex; gap: 8px; margin-top: 6px; }
